@@ -1,3 +1,4 @@
+#pragma once
 #include "dayOfYear.h"
 
 namespace Seoyeowon2649020{
@@ -13,7 +14,7 @@ namespace Seoyeowon2649020{
         date(int y = 2026, int m = 1, int d = 1):dayOfYear{m, d}, year{y}{testYear();}
         int getYear() const {return year;}
         void setYear(int y) {year = y; testYear();}
-        void print(std::ostream& os = std::cout) const{
+        void print(std::ostream& os = std::cout) const override{
             os.width(4); os << year << ", ";
             dayOfYear::print(os);
         }
@@ -33,3 +34,6 @@ namespace Seoyeowon2649020{
         }
     };
 }
+// 3. 클래스3.h: 지난 실습에서 만든 클래스를 이용
+
+// -print함수를 가상으로 

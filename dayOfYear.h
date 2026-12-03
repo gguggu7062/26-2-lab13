@@ -1,11 +1,5 @@
 #pragma once
 #include<iostream>
-// 2. 클래스1.h: 지난 실습에서 만든 클래스1 사용 및 변경
-// -input: 매개변수를 std::istream&로, 기본값은 std::cin으로
-// -입력연산자>>: input함수를 이용
-// -print: 매개변수를 std::ostream&로, 기본값은 std::cout으로, 공백채움문자설정과 출력폭설정으로 변경하기 (멤버함수나 조작기 이용)
-// -출력연산자<<: print함수를 이용
-// -private을 protected로
 namespace Seoyeowon2649020{
 
     const int daysInMonth[13]{0,31,28,31,30,31,30,31,31,30,31,30,31};    
@@ -62,7 +56,7 @@ namespace Seoyeowon2649020{
         void setMonth(int m) {month = m; testMonth();}
         void setDay(int d) {day = d; testDay();}
 
-        void print(std::ostream& os = std::cout) const
+        virtual void print(std::ostream& os = std::cout) const
         {
             switch(month)
             {
@@ -117,6 +111,6 @@ namespace Seoyeowon2649020{
         {
             return (*this) += d;
         }
-        
+        virtual ~dayOfYear(){}
     };
 }
